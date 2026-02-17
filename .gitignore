@@ -1,0 +1,98 @@
+# ── Waste Sorter — .gitignore ─────────────────────────────────────────────────
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+*.whl
+
+# ── Virtual environments ─────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+
+# ── uv / pip ──────────────────────────────────────────────────────────────────
+.python-version
+uv.lock
+
+# ── IDE / Editor ──────────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# ── OS files ──────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# ── Jupyter Notebooks ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── TensorFlow / Keras ───────────────────────────────────────────────────────
+*.h5
+*.hdf5
+*.pb
+*.tflite
+*.onnx
+checkpoint
+*.ckpt*
+saved_model/
+
+# ── YOLO / Ultralytics ───────────────────────────────────────────────────────
+*.pt
+*.torchscript
+*.engine
+runs/
+
+# ── Model weights (large files — use Git LFS or download separately) ─────────
+# Uncomment to track specific weight files:
+# !final_model_weights.hdf5
+
+# ── Logs & outputs ───────────────────────────────────────────────────────────
+logs/
+*.log
+*.csv
+*.json
+!configs/**
+!Resources/Model/model_history.csv
+
+# ── Dataset (large — download separately) ────────────────────────────────────
+Resources/Dataset/
+
+# ── Static uploads / generated ────────────────────────────────────────────────
+static/
+
+# ── Legacy files (superseded by refactor) ─────────────────────────────────────
+main.py
+index.py
+templates/
+Procfile.txt
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+*.bak
+*.tmp
+*.orig
+*.rej
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.cover

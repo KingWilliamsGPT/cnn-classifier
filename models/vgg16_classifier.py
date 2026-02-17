@@ -54,9 +54,18 @@ class VGG16Classifier(BaseModel):
         self._try_load_weights()
 
     # ── Architecture (mirrors final_model.ipynb exactly) ──────────────────
+    #
+    # Saved weights expect exactly 13 layers in this order:
+    #   [0] vgg16  [1] dropout  [2] flatten  [3] batch_normalization
+    #   [4] dense(5000)  [5] batch_normalization_1  [6] dropout_1
+    #   [7] dense_1(1000)  [8] batch_normalization_2  [9] dropout_2
+    #   [10] dense_2(500)  [11] dropout_3  [12] dense_3(2, softmax)
 
     def _build_model(self) -> None:
         layers = _keras.layers
+
+        # Build VGG16 as a nested sub-model so it appears as a single
+        # "vgg16" layer in the outer model — matches the original checkpoint.
         base = _keras.applications.VGG16(
             include_top=False,
             weights="imagenet",
@@ -69,16 +78,22 @@ class VGG16Classifier(BaseModel):
         head_units = self._model_cfg.get("head", {}).get("dense_units", [5000, 1000, 500])
         dropout = self._model_cfg.get("head", {}).get("dropout", 0.2)
 
-        x = layers.Dropout(dropout)(base.output)
-        x = layers.Flatten()(x)
-        x = layers.BatchNormalization()(x)
-        for units in head_units:
-            x = layers.Dense(units, activation="relu")(x)
-            x = layers.BatchNormalization()(x)
-            x = layers.Dropout(dropout)(x)
-        output = layers.Dense(len(self.CLASS_NAMES), activation="softmax")(x)
+        inp = layers.Input(shape=(*self._img_size, 3))
+        x = base(inp)                          # [0] vgg16
+        x = layers.Dropout(dropout)(x)         # [1] dropout
+        x = layers.Flatten()(x)                # [2] flatten
+        x = layers.BatchNormalization()(x)     # [3] batch_normalization
+        x = layers.Dense(head_units[0], activation="relu")(x)   # [4] dense
+        x = layers.BatchNormalization()(x)     # [5] batch_normalization_1
+        x = layers.Dropout(dropout)(x)         # [6] dropout_1
+        x = layers.Dense(head_units[1], activation="relu")(x)   # [7] dense_1
+        x = layers.BatchNormalization()(x)     # [8] batch_normalization_2
+        x = layers.Dropout(dropout)(x)         # [9] dropout_2
+        x = layers.Dense(head_units[2], activation="relu")(x)   # [10] dense_2
+        x = layers.Dropout(dropout)(x)         # [11] dropout_3
+        output = layers.Dense(len(self.CLASS_NAMES), activation="softmax")(x)  # [12] dense_3
 
-        self._model = _keras.Model(inputs=base.input, outputs=output)
+        self._model = _keras.Model(inputs=inp, outputs=output)
         logger.info("VGG16 model built — %d params", self._model.count_params())
 
     def _try_load_weights(self) -> None:
