@@ -53,29 +53,27 @@ waste_sorter/
 
 ```bash
 # Python 3.12 recommended
-pip install -r requirements.txt
-# — or —
-make install
+make install+
 ```
 
 ### 2. Run the real-time demo
 
 ```bash
 # Interactive mode (prompts for model & source)
-python -m app.cli
+uv run python -m app.cli
 # — or —
 make run
 
-# Non-interactive examples
-python -m app.cli --model yolo   --input camera --source 0
-python -m app.cli --model vgg16  --input image  --source photo.jpg
-python -m app.cli --model mobilenet --input folder --source Resources/Dataset/Test/O
+# Non-interactive examples 
+uv run python -m app.cli --model yolo   --input camera --source 0
+uv run python -m app.cli --model vgg16  --input image  --source photo.jpg
+uv run python -m app.cli --model mobilenet --input folder --source Resources/Dataset/Test/O
 ```
 
 ### 3. Train a model
 
 ```bash
-python -m scripts.train --model vgg16 --epochs 30
+uv run python -m scripts.train --model vgg16 --epochs 30
 # — or —
 make train MODEL=vgg16
 ```
@@ -83,7 +81,7 @@ make train MODEL=vgg16
 ### 4. Evaluate a model
 
 ```bash
-python -m scripts.evaluate --model vgg16
+uv run python -m scripts.evaluate --model vgg16
 # — or —
 make evaluate MODEL=vgg16
 ```
@@ -162,7 +160,7 @@ MODEL_REGISTRY["my_model"] = MyModel
 ### Step 3 — Done
 
 ```bash
-python -m app.cli --model my_model --input camera --source 0
+uv run python -m app.cli --model my_model --input camera --source 0
 ```
 
 ---

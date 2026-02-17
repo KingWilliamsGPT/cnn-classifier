@@ -8,7 +8,7 @@ PIP     ?= pip
 MODEL   ?=
 CONFIG  ?= configs/config.yaml
 PY=3.12.3
-PROJECT_NAME=sen_group_9
+PROJECT_NAME=smartbin-project
 
 
 .PHONY: help install train evaluate run clean lint

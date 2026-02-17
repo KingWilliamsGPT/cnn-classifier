@@ -3,6 +3,8 @@
 
 # Core ML
 tensorflow>=2.15,<2.18
+# "tensorflow-intel>=2.15,<2.18 ; sys_platform == 'win32'",    # put this in pyproject.toml 
+
 numpy>=1.26,<2.1
 scikit-learn>=1.4
 
