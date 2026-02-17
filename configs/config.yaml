@@ -1,0 +1,104 @@
+# ============================================================================
+# Waste Sorter — Configuration
+# ============================================================================
+
+# Active model: "vgg16" | "yolo" | "mobilenet"
+model: "yolo"
+
+# ---------------------------------------------------------------------------
+# Dataset
+# ---------------------------------------------------------------------------
+dataset:
+  train_dir: "Resources/Dataset/Train"
+  test_dir: "Resources/Dataset/Test"
+  classes:
+    - "Organic"
+    - "Recyclable"
+  class_map:
+    O: "Organic"
+    R: "Recyclable"
+
+# ---------------------------------------------------------------------------
+# Input source for the real-time pipeline
+# ---------------------------------------------------------------------------
+input:
+  # type: "camera" | "video" | "image" | "folder"
+  type: "camera"
+  # source: 0 for default cam, or a file/folder path
+  source: 0
+
+# ---------------------------------------------------------------------------
+# Training hyperparameters
+# ---------------------------------------------------------------------------
+training:
+  batch_size: 32
+  epochs: 20
+  learning_rate: 0.001
+  patience: 5          # early-stopping patience
+  val_split: 0.2       # validation fraction carved from training set
+  image_size: [224, 224]
+
+# ---------------------------------------------------------------------------
+# Detection / inference
+# ---------------------------------------------------------------------------
+detection:
+  confidence_threshold: 0.45
+  contour_min_area: 3000    # min contour area (px²) for ROI extraction
+  nms_threshold: 0.45       # non-max suppression IoU threshold
+  draw_fps: true            # overlay FPS on output frame
+  threaded_capture: false   # decouple capture from inference via threading
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  csv_path: "logs"
+  tensorboard: false
+
+# ---------------------------------------------------------------------------
+# Model-specific overrides
+# ---------------------------------------------------------------------------
+vgg16:
+  weights_path: "final_model_weights.hdf5"
+  image_size: [180, 180]
+  freeze_base: true
+  head:
+    dense_units: [5000, 1000, 500]
+    dropout: 0.2
+
+yolo:
+  weights_path: "yolov8n.pt"
+  image_size: [640, 640]
+  task: "detect"
+  # Map COCO class indices to waste categories.
+  # Override after fine-tuning on a waste-specific annotated dataset.
+  coco_waste_map:
+    # COCO class id -> our label
+    39: "Recyclable"   # bottle
+    40: "Recyclable"   # wine glass
+    41: "Recyclable"   # cup
+    42: "Recyclable"   # fork
+    43: "Recyclable"   # knife
+    44: "Recyclable"   # spoon
+    45: "Recyclable"   # bowl
+    46: "Organic"      # banana
+    47: "Organic"      # apple
+    48: "Organic"      # sandwich
+    49: "Organic"      # orange
+    50: "Organic"      # broccoli
+    51: "Organic"      # carrot
+    52: "Organic"      # hot dog
+    53: "Organic"      # pizza
+    54: "Organic"      # donut
+    55: "Organic"      # cake
+    76: "Recyclable"   # scissors
+    77: "Recyclable"   # teddy bear (plush waste)
+
+mobilenet:
+  weights_path: "Resources/Model/mobilenet_weights.h5"
+  image_size: [224, 224]
+  freeze_base: true
+  head:
+    dense_units: [256]
+    dropout: 0.3

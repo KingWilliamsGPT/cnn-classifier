@@ -1,0 +1,12 @@
+[project]
+name = "pristin"
+version = "0.1.0"
+requires-python = "==3.12.3"
+dependencies = [
+    "numpy>=1.26,<2.1",
+    "opencv-python>=4.9",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.4",
+    "tensorflow>=2.15,<2.18",
+    "ultralytics>=8.1",
+]
