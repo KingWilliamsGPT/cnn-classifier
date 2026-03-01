@@ -31,3 +31,48 @@
 [2026-02-17 06:43:31] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
 [2026-02-17 06:45:08] INFO     waste_sorter — Interrupted by user
 [2026-02-17 06:45:08] INFO     waste_sorter — Done.
+[2026-02-17 11:26:10] INFO     waste_sorter — Waste Sorter CLI starting
+[2026-02-17 11:26:16] INFO     waste_sorter — Selected model: mobilenet
+[2026-02-17 11:31:42] INFO     waste_sorter.models.mobilenet — MobileNetV3-Small model built — 1087346 params (148226 trainable)
+[2026-02-17 11:31:42] WARNING  waste_sorter.models.mobilenet — Weights not found at C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\Resources\Model\mobilenet_weights.h5 — model is untrained. Run `make train` first.
+[2026-02-17 11:31:42] INFO     waste_sorter.pipeline — Starting pipeline — mode=camera  source=0  model=mobilenet
+[2026-02-17 11:31:54] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
+[2026-02-17 11:32:07] INFO     waste_sorter — Waste Sorter CLI starting
+[2026-02-17 11:32:10] INFO     waste_sorter — Selected model: vgg16
+[2026-02-17 11:32:41] INFO     waste_sorter.models.vgg16 — VGG16 model built — 84297390 params
+[2026-02-17 11:32:43] INFO     waste_sorter.models.vgg16 — Loaded weights from C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\final_model_weights.hdf5
+[2026-02-17 11:32:43] INFO     waste_sorter.pipeline — Starting pipeline — mode=camera  source=0  model=vgg16
+[2026-02-17 11:33:03] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
+[2026-02-17 11:33:03] INFO     waste_sorter.pipeline — End of stream
+[2026-02-17 11:33:03] INFO     waste_sorter — Done.
+[2026-02-17 11:40:07] INFO     waste_sorter — Interrupted by user
+[2026-02-17 11:40:07] INFO     waste_sorter — Done.
+[2026-02-17 11:47:05] INFO     waste_sorter — Waste Sorter CLI starting
+[2026-02-17 11:47:07] INFO     waste_sorter — Selected model: mobilenet
+[2026-02-17 11:48:21] INFO     waste_sorter.models.mobilenet — MobileNetV3-Small model built — 1087346 params (148226 trainable)
+[2026-02-17 11:48:22] WARNING  waste_sorter.models.mobilenet — Weights not found at C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\Resources\Model\mobilenet_weights.h5 — model is untrained. Run `make train` first.
+[2026-02-17 11:48:22] INFO     waste_sorter.pipeline — Starting pipeline — mode=camera  source=0  model=mobilenet
+[2026-02-17 11:48:41] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
+[2026-03-01 21:15:16] INFO     waste_sorter — Waste Sorter CLI starting
+[2026-03-01 21:15:21] INFO     waste_sorter — Selected model: mobilenet
+[2026-03-01 21:15:58] INFO     waste_sorter.models.mobilenet — MobileNetV3-Small model built — 1087346 params (148226 trainable)
+[2026-03-01 21:15:58] WARNING  waste_sorter.models.mobilenet — Weights not found at C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\Resources\Model\mobilenet_weights.h5 — model is untrained. Run `make train` first.
+[2026-03-01 21:15:58] INFO     waste_sorter.pipeline — Starting pipeline — mode=camera  source=0  model=mobilenet
+[2026-03-01 21:16:07] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
+[2026-03-01 21:16:41] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_211641.jpg
+[2026-03-01 21:17:42] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_211742.jpg
+[2026-03-01 21:17:43] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_211743.jpg
+[2026-03-01 21:17:46] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_211746.jpg
+[2026-03-01 21:18:36] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_211836.jpg
+[2026-03-01 21:18:43] INFO     waste_sorter — Done.
+[2026-03-01 21:19:16] INFO     waste_sorter — Waste Sorter CLI starting
+[2026-03-01 21:19:18] INFO     waste_sorter — Selected model: vgg16
+[2026-03-01 21:19:39] INFO     waste_sorter.models.vgg16 — VGG16 model built — 84297390 params
+[2026-03-01 21:19:41] INFO     waste_sorter.models.vgg16 — Loaded weights from C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\final_model_weights.hdf5
+[2026-03-01 21:19:41] INFO     waste_sorter.pipeline — Starting pipeline — mode=camera  source=0  model=vgg16
+[2026-03-01 21:19:52] INFO     waste_sorter.pipeline — Press 'q' to quit, 's' to save frame
+[2026-03-01 21:20:33] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_212033.jpg
+[2026-03-01 21:20:50] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_212050.jpg
+[2026-03-01 21:21:14] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_212114.jpg
+[2026-03-01 21:21:39] INFO     waste_sorter.pipeline — Saved frame → C:\Users\USER\Desktop\code\SEN_PROJECTS\SEN_GRP_9\logs\snapshots\frame_20260301_212139.jpg
+[2026-03-01 21:21:46] INFO     waste_sorter — Done.
